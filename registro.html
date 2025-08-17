@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registro de Reportero</title>
+  <link rel="stylesheet" href="css/estilos.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg">
+  <header class="topbar">
+    <div class="brand" onclick="navIr('mapa.html')">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7z" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="15" cy="10" r="2.4" fill="currentColor"/></svg>
+      <span>SuperFácil Incidencias</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Login</a>
+      <a href="mapa.html">Mapa</a>
+    </nav>
+  </header>
+
+  <main class="container narrow">
+    <section class="card">
+      <h1>Crear cuenta de Reportero</h1>
+      <form id="formRegistro" class="form" novalidate>
+        <label>
+          <span>Nombre completo</span>
+          <input type="text" name="nombre" placeholder="Tu nombre" required/>
+        </label>
+        <label>
+          <span>Correo</span>
+          <input type="email" name="email" placeholder="tucorreo@ejemplo.com" required/>
+        </label>
+        <div class="grid-2">
+          <label>
+            <span>Contraseña</span>
+            <input type="password" name="password" placeholder="Mínimo 6 caracteres" minlength="6" required/>
+          </label>
+          <label>
+            <span>Confirmar contraseña</span>
+            <input type="password" name="confirm" placeholder="Repite la contraseña" minlength="6" required/>
+          </label>
+        </div>
+        <button type="submit" class="btn primary">Registrarme</button>
+        <p class="muted">¿Ya tienes cuenta? <a href="index.html">Inicia sesión</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">Prototipo estático — Tarea 10</footer>
+  <script src="js/funciones.js"></script>
+  <script>
+    document.getElementById('formRegistro').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      validarRegistro(data);
+    });
+  </script>
+</body>
+</html>

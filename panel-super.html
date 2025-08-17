@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel de Supervisor</title>
+  <link rel="stylesheet" href="css/estilos.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #0f1535;
+      color: white;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #333;
+      text-align: left;
+    }
+    th {
+      background-color: #1a1f4d;
+    }
+    button {
+      padding: 5px 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-aprobar { background-color: #28a745; color: white; }
+    .btn-rechazar { background-color: #dc3545; color: white; }
+    canvas {
+      background: #0f1535;
+      padding: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>SuperFácil Incidencias — Panel Supervisor</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Login</a>
+      <a href="mapa.html">Mapa</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Validación de Reportes</h2>
+      <table id="tablaReportes">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tipo</th>
+            <th>Provincia</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>001</td>
+            <td>Accidente</td>
+            <td>Santo Domingo</td>
+            <td>13/08/2025</td>
+            <td>
+              <button class="btn-aprobar" onclick="aprobar(this)">Aprobar</button>
+              <button class="btn-rechazar" onclick="rechazar(this)">Rechazar</button>
+            </td>
+          </tr>
+          <tr>
+            <td>002</td>
+            <td>Robo</td>
+            <td>Santiago</td>
+            <td>12/08/2025</td>
+            <td>
+              <button class="btn-aprobar" onclick="aprobar(this)">Aprobar</button>
+              <button class="btn-rechazar" onclick="rechazar(this)">Rechazar</button>
+            </td>
+          </tr>
+          <tr>
+            <td>003</td>
+            <td>Desastre</td>
+            <td>La Romana</td>
+            <td>11/08/2025</td>
+            <td>
+              <button class="btn-aprobar" onclick="aprobar(this)">Aprobar</button>
+              <button class="btn-rechazar" onclick="rechazar(this)">Rechazar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Estadísticas (simuladas)</h2>
+      <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+        <canvas id="graficoTipos" width="400" height="300"></canvas>
+        <canvas id="graficoProvincias" width="400" height="300"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Prototipo — Panel /super</footer>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Funciones para aprobar/rechazar
+    function aprobar(boton) {
+      let fila = boton.closest("tr");
+      alert(`Reporte ${fila.cells[0].innerText} aprobado`);
+      fila.remove();
+    }
+    function rechazar(boton) {
+      let fila = boton.closest("tr");
+      alert(`Reporte ${fila.cells[0].innerText} rechazado`);
+      fila.remove();
+    }
+
+    // Gráfico de barras
+    const ctxTipos = document.getElementById('graficoTipos').getContext('2d');
+    new Chart(ctxTipos, {
+      type: 'bar',
+      data: {
+        labels: ['Accidente', 'Robo', 'Pelea', 'Desastre'],
+        datasets: [{
+          label: 'Cantidad de Incidencias',
+          data: [12, 5, 8, 3],
+          backgroundColor: ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2']
+        }]
+      },
+      options: {
+        plugins: { legend: { display: false } },
+        responsive: true,
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+
+    // Gráfico circular
+    const ctxProvincias = document.getElementById('graficoProvincias').getContext('2d');
+    new Chart(ctxProvincias, {
+      type: 'pie',
+      data: {
+        labels: ['Santo Domingo', 'Santiago', 'La Romana', 'Puerto Plata'],
+        datasets: [{
+          label: 'Incidencias por Provincia',
+          data: [10, 7, 3, 2],
+          backgroundColor: ['#59a14f', '#edc949', '#af7aa1', '#ff9da7']
+        }]
+      },
+      options: {
+        responsive: true
+      }
+    });
+  </script>
+</body>
+</html>

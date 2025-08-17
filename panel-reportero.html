@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Panel del Reportero</title>
+  <link rel="stylesheet" href="css/estilos.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="navIr('mapa.html')">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7z" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="15" cy="10" r="2.4" fill="currentColor"/></svg>
+      <span>SuperFácil Incidencias</span>
+    </div>
+    <nav class="nav">
+      <a href="registrar-incidencia.html" class="btn small">+ Registrar incidencia</a>
+      <a href="mapa.html">Mapa</a>
+      <a href="index.html" onclick="logout()">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1 id="bienvenida">¡Hola, Reportero!</h1>
+      <p class="muted">Aquí puedes gestionar tus incidencias registradas.</p>
+      <div id="misIncidencias" class="list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">Prototipo — Panel del reportero</footer>
+  <script src="js/funciones.js"></script>
+  <script>
+    renderBienvenida();
+    renderMisIncidencias();
+  </script>
+</body>
+</html>

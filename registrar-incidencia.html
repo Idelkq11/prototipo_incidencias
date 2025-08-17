@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registrar Incidencia</title>
+  <link rel="stylesheet" href="css/estilos.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="navIr('mapa.html')">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7z" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="15" cy="10" r="2.4" fill="currentColor"/></svg>
+      <span>SuperFácil Incidencias</span>
+    </div>
+    <nav class="nav">
+      <a href="panel-reportero.html">Panel</a>
+      <a href="mapa.html">Mapa</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Registrar Incidencia</h1>
+      <form id="formIncidencia" class="form" novalidate>
+        <div class="grid-3">
+          <label>
+            <span>Fecha</span>
+            <input type="date" name="fecha" required/>
+          </label>
+          <label>
+            <span>Título</span>
+            <input type="text" name="titulo" placeholder="Ej. Accidente en la Av. X" required/>
+          </label>
+          <label>
+            <span>Tipo</span>
+            <select name="tipo" multiple size="4" required>
+              <option>Accidente</option>
+              <option>Pelea</option>
+              <option>Robo</option>
+              <option>Desastre</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          <span>Descripción</span>
+          <textarea name="descripcion" rows="3" placeholder="Describe lo ocurrido..." required></textarea>
+        </label>
+
+        <div class="grid-3">
+          <label>
+            <span>Provincia</span>
+            <input type="text" name="provincia" placeholder="Provincia" required/>
+          </label>
+          <label>
+            <span>Municipio</span>
+            <input type="text" name="municipio" placeholder="Municipio" required/>
+          </label>
+          <label>
+            <span>Barrio</span>
+            <input type="text" name="barrio" placeholder="Barrio" required/>
+          </label>
+        </div>
+
+        <div class="grid-3">
+          <label>
+            <span>Latitud</span>
+            <input type="number" step="any" name="lat" placeholder="18.5" required/>
+          </label>
+          <label>
+            <span>Longitud</span>
+            <input type="number" step="any" name="lng" placeholder="-69.99" required/>
+          </label>
+          <label>
+            <span>Link a redes sociales</span>
+            <input type="url" name="link" placeholder="https://..."/>
+          </label>
+        </div>
+
+        <div class="grid-3">
+          <label>
+            <span>Muertos</span>
+            <input type="number" name="muertos" min="0" value="0" required/>
+          </label>
+          <label>
+            <span>Heridos</span>
+            <input type="number" name="heridos" min="0" value="0" required/>
+          </label>
+          <label>
+            <span>Pérdida estimada (RD$)</span>
+            <input type="number" name="perdida" min="0" step="0.01" value="0"/>
+          </label>
+        </div>
+
+        <label class="file">
+          <span>Foto del hecho (simulada)</span>
+          <input type="file" name="foto" accept="image/*"/>
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Guardar</button>
+          <button type="button" class="btn" onclick="navIr('panel-reportero.html')">Cancelar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">Prototipo — Registro de incidencias</footer>
+  <script src="js/funciones.js"></script>
+  <script>
+    document.getElementById('formIncidencia').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const data = Object.fromEntries(fd.entries());
+      data.tipo = fd.getAll('tipo'); // múltiple
+      guardarIncidencia(data);
+    });
+  </script>
+</body>
+</html>

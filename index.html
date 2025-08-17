@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SuperFácil Incidencias — Iniciar sesión</title>
+  <link rel="stylesheet" href="css/estilos.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg">
+  <header class="topbar">
+    <div class="brand" onclick="navIr('mapa.html')">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7z" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="15" cy="10" r="2.4" fill="currentColor"/></svg>
+      <span>Incidencias</span>
+    </div>
+    <nav class="nav">
+      <a href="mapa.html">Mapa</a>
+      <a href="panel-super.html">/super</a>
+    </nav>
+  </header>
+
+  <main class="container narrow">
+    <section class="card">
+      <h1>Iniciar sesión</h1>
+      <form id="formLogin" class="form" novalidate>
+        <label>
+          <span>Correo</span>
+          <input type="email" name="email" placeholder="tucorreo@ejemplo.com" required/>
+        </label>
+        <label>
+          <span>Contraseña</span>
+          <input type="password" name="password" placeholder="••••••••" required minlength="6"/>
+        </label>
+        <button type="submit" class="btn primary">Entrar</button>
+        <p class="muted">¿No tienes cuenta? <a href="registro.html">Regístrate como reportero</a></p>
+      </form>
+
+      <div class="oauth">
+        <button class="btn ghost" type="button" onclick="simularOAuth('google')">Continuar con Google</button>
+        <button class="btn ghost" type="button" onclick="simularOAuth('office')">Continuar con Office 365</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Prototipo estático — Tarea 10 Programación Web</footer>
+
+  <!-- Ruta corregida a jss/funciones.js -->
+  <script src="jss/funciones.js"></script>
+  <script>
+    document.getElementById('formLogin').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      loginBasico(data.email, data.password);
+    });
+  </script>
+</body>
+</html>

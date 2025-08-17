@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mapa de Incidencias</title>
+  <link rel="stylesheet" href="css/estilos.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos de Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <style>
+    /* Estilo para el mapa */
+    .map {
+      height: 400px;
+      width: 100%;
+      border: 2px dashed #555;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="navIr('mapa.html')">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3V7z" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="15" cy="10" r="2.4" fill="currentColor"/></svg>
+      <span>SuperFácil Incidencias</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Login</a>
+      <a href="registro.html">Registro</a>
+      <a href="panel-super.html">/super</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Incidencias (últimas 24h)</h1>
+
+      <div class="filters grid-4">
+        <label>
+          <span>Provincia</span>
+          <input type="text" id="fProvincia" placeholder="Provincia"/>
+        </label>
+        <label>
+          <span>Tipo</span>
+          <select id="fTipo">
+            <option value="">Todos</option>
+            <option>Accidente</option>
+            <option>Pelea</option>
+            <option>Robo</option>
+            <option>Desastre</option>
+          </select>
+        </label>
+        <label>
+          <span>Desde</span>
+          <input type="date" id="fDesde"/>
+        </label>
+        <label>
+          <span>Hasta</span>
+          <input type="date" id="fHasta"/>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="aplicarFiltros()">Aplicar filtros</button>
+        <button class="btn ghost" onclick="limpiarFiltros()">Limpiar</button>
+      </div>
+
+      <!-- Mapa real -->
+      <div id="mapaSimulado" class="map"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" onclick="cerrarModal()">×</button>
+      <h2 id="mTitulo">Detalle de incidencia</h2>
+      <p class="muted" id="mFecha"></p>
+      <p id="mDescripcion"></p>
+      <div class="grid-3">
+        <div><strong>Provincia:</strong> <span id="mProvincia"></span></div>
+        <div><strong>Municipio:</strong> <span id="mMunicipio"></span></div>
+        <div><strong>Barrio:</strong> <span id="mBarrio"></span></div>
+      </div>
+      <div class="grid-3">
+        <div><strong>Muertos:</strong> <span id="mMuertos"></span></div>
+        <div><strong>Heridos:</strong> <span id="mHeridos"></span></div>
+        <div><strong>Pérdida RD$:</strong> <span id="mPerdida"></span></div>
+      </div>
+      <p><strong>Coordenadas:</strong> <span id="mCoord"></span></p>
+
+      <details class="mt">
+        <summary><strong>Acciones</strong></summary>
+        <div class="grid-2 mt">
+          <button class="btn small" onclick="alert('Comentario enviado (simulado)')">Comentar</button>
+          <button class="btn small" onclick="alert('Sugerencia de corrección enviada (simulado)')">Sugerir corrección</button>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <footer class="footer">Prototipo — Mapa</footer>
+
+  <!-- Scripts propios -->
+  <script src="js/funciones.js"></script>
+
+  <!-- Script de Leaflet -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    function cargarMapa() {
+      // Crear mapa centrado en RD
+      var map = L.map('mapaSimulado').setView([18.7357, -70.1627], 7);
+
+      // Capa base
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      // Ejemplo de incidencias
+      var incidencias = [
+        { nombre: "Accidente en Santo Domingo", coords: [18.4861, -69.9312] },
+        { nombre: "Robo en Santiago", coords: [19.4517, -70.6970] },
+        { nombre: "Desastre en La Romana", coords: [18.4273, -68.9728] }
+      ];
+
+      incidencias.forEach(function(inc) {
+        L.marker(inc.coords)
+          .addTo(map)
+          .bindPopup("<b>" + inc.nombre + "</b>");
+      });
+    }
+
+    // Llamar la función al cargar
+    cargarMapa();
+  </script>
+</body>
+</html>
